@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #1e1e2f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: background 0.3s;
+}
+
+body.light {
+    background: #f2f2f2;
+}
+
+.game-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    width: 340px;
+}
+
+body.light .game-container {
+    background: #ffffff;
+}
+
+.controls button {
+    margin: 5px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+#status {
+    margin-bottom: 10px;
+    animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(-5px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.cell {
+    width: 90px;
+    height: 90px;
+    background: #eaeaea;
+    border-radius: 8px;
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+}
+
+.cell.filled {
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.6); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.cell.win {
+    background: #90ee90;
+    animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+    from {box-shadow: 0 0 5px #4CAF50;}
+    to {box-shadow: 0 0 15px #4CAF50;}
+}
+
+/* Winning Line */
+.line {
+    position: absolute;
+    width: 0;
+    height: 4px;
+    background: red;
+    top: 50%;
+    left: 0;
+    transition: width 0.4s ease;
+}
+
+.line.show {
+    width: 100%;
+}
+
+button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #4CAF50;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.95);
+}
